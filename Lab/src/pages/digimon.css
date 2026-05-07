@@ -1,0 +1,298 @@
+/* ─── DigimonPage — estilos scoped ──────────────────────────────────────────
+   Todo bajo .digi-* para no pisar los estilos globales del lab
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Contenedor principal de la página */
+.digi-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 24px 32px 32px;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+/* Barra de comentario superior */
+.digi-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.digi-toolbar-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #03a9f4;
+  white-space: nowrap;
+}
+
+.digi-comment-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid #03a9f4;
+  border-radius: 25px;
+  padding: 10px 20px;
+  color: #fff;
+  font-size: 14px;
+  width: 100%;
+  max-width: 420px;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.digi-comment-input:focus {
+  box-shadow: 0 0 15px #03a9f4;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.digi-comment-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.digi-comment-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Layout dos columnas: lista | detalle */
+.digi-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .digi-main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Grid de cards ─────────────────────────────────── */
+.digi-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.digi-list::-webkit-scrollbar { width: 5px; }
+.digi-list::-webkit-scrollbar-thumb { background: #03a9f4; border-radius: 10px; }
+
+.digi-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.digi-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ff9800;
+}
+
+.digi-card-activo {
+  border-color: #ff9800 !important;
+  background: rgba(255, 152, 0, 0.1) !important;
+}
+
+.digi-card-img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.digi-card-nombre {
+  margin: 8px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.digi-card-btn {
+  background: #ff9800;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* dot indicador de comentario */
+.digi-nota-dot {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #03a9f4;
+}
+
+/* ─── Panel de detalle ──────────────────────────────── */
+.digi-detail-panel {
+  position: sticky;
+  top: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid #ff9800;
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  color: #fff;
+}
+
+.digi-detail-vacio {
+  border-color: rgba(255, 255, 255, 0.15);
+  padding: 56px 24px;
+}
+
+.digi-detail-header {
+  position: relative;
+}
+
+.digi-status-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #4caf50;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  animation: digi-blink 1.5s infinite;
+}
+
+.digi-detail-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid #03a9f4;
+  box-shadow: 0 0 20px #03a9f4;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.digi-detail-title {
+  font-size: 1.9rem;
+  color: #ff9800;
+  margin: 12px 0;
+  text-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+}
+
+.digi-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.digi-info-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.digi-info-label {
+  display: block;
+  font-size: 10px;
+  color: #888;
+  margin-bottom: 3px;
+}
+
+.digi-info-value {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Barras */
+.digi-stats { text-align: left; margin-bottom: 22px; }
+
+.digi-stat-bar { margin-bottom: 12px; }
+
+.digi-stat-label {
+  font-size: 10px;
+  margin-bottom: 4px;
+  color: #ccc;
+}
+
+.digi-bar-bg {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.digi-bar-fill {
+  height: 100%;
+  background: #ff9800;
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+}
+
+/* Tag de comentario */
+.digi-tag-box {
+  background: rgba(255, 251, 230, 0.08);
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  border-left: 4px solid #ff9800;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 18px;
+  text-align: left;
+}
+
+.digi-tag-title {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ff9800;
+}
+
+.digi-tag-text {
+  margin: 0;
+  font-style: italic;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.digi-footer-code {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #555;
+  margin-top: 18px;
+}
+
+/* Radar sin selección */
+.digi-radar {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #03a9f4;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  animation: digi-pulse 2s infinite;
+}
+
+.digi-sin-seleccion {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.6;
+}
+
+@keyframes digi-blink { 50% { opacity: 0.5; } }
+@keyframes digi-pulse {
+  0%  { transform: scale(0.5); opacity: 1; }
+  100%{ transform: scale(2);   opacity: 0; }
+}
